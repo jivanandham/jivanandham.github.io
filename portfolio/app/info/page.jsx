@@ -17,8 +17,8 @@ export const metadata = {
   alternates: {
     canonical: "/info",
     languages: {
-      "en-US": "/info?lang=en",
-      "fr-FR": "/info?lang=fr",
+      "en-US": "/info?region=us",
+      "fr-FR": "/info?region=fr",
     },
   },
   openGraph: {

@@ -70,14 +70,19 @@ export default function WorkList() {
   const count = (id) => (id === "all" ? projects.length : projects.filter((p) => p.domains.includes(id)).length);
 
   return (
-    <div className={styles.page} ref={rootRef}>
+    <div className={`container ${styles.page}`} ref={rootRef}>
       <header className={styles.head}>
-        <span className="label">// {lang === "fr" ? "PROJETS" : "WORK"}</span>
+        <span className="label">{lang === "fr" ? "Projets" : "Projects"}</span>
         <h1 className={styles.title}>
           {lang === "fr"
-            ? `${projects.length} projets menés en production.`
-            : `${numberWord(projects.length)} projects that shipped.`}
+            ? `${projects.length} projets, du prototype à la production.`
+            : `${numberWord(projects.length)} projects, from prototype to production.`}
         </h1>
+        <p className={styles.intro}>
+          {lang === "fr"
+            ? "Chaque étude de cas présente le problème, l'approche technique et le résultat mesuré. Cliquez sur un projet pour le détail."
+            : "Each case study covers the problem, the technical approach and the measured result. Select a project for the details."}
+        </p>
 
         <div className={styles.filters} role="group" aria-label="Filter projects by domain">
           {t.domains.map((d) => (
@@ -94,14 +99,14 @@ export default function WorkList() {
         </div>
       </header>
 
-      {visible.map((p, i) => {
+      {visible.map((p) => {
         const expanded = open === p.slug;
         const num = String(projects.indexOf(p) + 1).padStart(2, "0");
         return (
           <article
             key={p.slug}
             id={p.slug}
-            className={`${styles.band} ${i % 2 ? styles.alt : ""} ${expanded ? styles.expanded : ""}`}
+            className={`${styles.band} ${expanded ? styles.expanded : ""}`}
           >
             <button
               className={styles.bandBtn}
@@ -124,18 +129,12 @@ export default function WorkList() {
                 </div>
               </div>
 
-              <div className={styles.crt} aria-hidden="true">
-                <div className={styles.crtScreen}>
-                  <span className={styles.crtText}>
-                    {num} / {p.slug.toUpperCase()}
-                  </span>
-                  <span className={styles.crtHint}>
-                    {expanded
-                      ? (lang === "fr" ? "[ FERMER ]" : "[ CLOSE ]")
-                      : (lang === "fr" ? "[ ÉTUDE DE CAS ]" : "[ READ CASE ]")}
-                  </span>
-                </div>
-              </div>
+              <span className={styles.toggleHint} aria-hidden="true">
+                {expanded
+                  ? (lang === "fr" ? "Fermer" : "Close")
+                  : (lang === "fr" ? "Étude de cas" : "Case study")}
+                <span className={styles.chevron}>{expanded ? "−" : "+"}</span>
+              </span>
             </button>
 
             <AnimatePresence initial={false}>
@@ -150,21 +149,21 @@ export default function WorkList() {
                 >
                   <div className={styles.caseInner}>
                     <div>
-                      <h3 className="label">{t.ui.caseStudyProblem.toUpperCase()}</h3>
+                      <h3 className="label">{t.ui.caseStudyProblem}</h3>
                       <p>{p.caseStudy.problem}</p>
                     </div>
                     <div>
-                      <h3 className="label">{t.ui.caseStudyApproach.toUpperCase()}</h3>
+                      <h3 className="label">{t.ui.caseStudyApproach}</h3>
                       <p>{p.caseStudy.approach}</p>
                     </div>
                     <div>
-                      <h3 className="label">{t.ui.caseStudyResult.toUpperCase()}</h3>
+                      <h3 className="label">{t.ui.caseStudyResult}</h3>
                       <p>{p.caseStudy.result}</p>
                     </div>
                     <pre className={styles.code}><code>{p.caseStudy.snippet}</code></pre>
                     {p.link && (
                       <a className={styles.extLink} href={p.link.href} target="_blank" rel="noopener noreferrer">
-                        &gt; {p.link.label} ↗
+                        {p.link.label} ↗
                       </a>
                     )}
                   </div>

@@ -109,7 +109,7 @@ export default function BlogPostView({ slug, initialPost = null }) {
 
       <header className={styles.header}>
         <div className={styles.breadcrumbs}>
-          // BLOG &gt; {post.date} &gt; {post.slug}
+          Blog · {post.date}
         </div>
 
         <h1 className={styles.title}>{post.title}</h1>
@@ -144,7 +144,7 @@ export default function BlogPostView({ slug, initialPost = null }) {
 
       {post.sections && post.sections.length > 1 && (
         <nav className={styles.toc} aria-label="Table of Contents">
-          <div className={styles.tocTitle}>// {t.ui.tableOfContents}</div>
+          <div className={styles.tocTitle}>{t.ui.tableOfContents}</div>
           <ol className={styles.tocList}>
             {post.sections.map((sec, idx) => (
               <li key={idx}>

@@ -1,5 +1,6 @@
 .page {
-  padding: 6rem clamp(1.5rem, 6vw, 6rem) 4rem;
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: 5rem;
   max-width: 64rem;
 }
 
@@ -36,7 +37,7 @@
   top: 0.9rem;
   bottom: -0.5rem;
   width: 1px;
-  background: rgba(154, 142, 122, 0.3);
+  background: rgb(var(--muted-rgb) / 0.3);
 }
 
 .entry:last-child::before {
@@ -48,19 +49,20 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   padding-top: 0.35rem;
 }
 
 .dates {
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   color: var(--text-primary);
 }
 
 .duration {
   font-size: 0.65rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
   margin-top: 0.15rem;
 }
@@ -70,7 +72,8 @@
   margin-top: 0.6rem;
   width: 9px;
   height: 9px;
-  border: 1px solid var(--text-secondary);
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
   background: var(--bg-primary);
   position: relative;
   z-index: 1;
@@ -79,7 +82,7 @@
 .current .node {
   border-color: var(--terminal-green);
   background: var(--terminal-green);
-  box-shadow: 0 0 10px rgba(126, 200, 133, 0.6);
+  box-shadow: 0 0 10px rgb(var(--ok-rgb) / 0.6);
 }
 
 .current .dates {
@@ -96,16 +99,18 @@
 
 .org {
   margin-top: 0.2rem;
-  color: var(--accent-glow);
+  color: var(--accent);
+  font-weight: 500;
   font-size: 0.95rem;
 }
 
 .place {
   color: var(--text-secondary);
   margin-left: 0.75rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
 }
 
 .summary {
@@ -122,29 +127,24 @@
 }
 
 .stamp {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--text-secondary);
-  border: 1px solid rgba(154, 142, 122, 0.45);
-  padding: 0.2rem 0.5rem;
-  transform: rotate(-0.5deg);
-}
-
-.stamp:nth-child(even) {
-  transform: rotate(0.6deg);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-dim);
+  color: var(--text-muted);
 }
 
 /* ── recommendation ─────────────────────────────── */
 .rec {
   max-width: 44rem;
   padding-left: 1.5rem;
-  border-left: 3px solid var(--terminal-green);
+  border-left: 3px solid var(--accent);
 }
 
 .recQuote p {
-  font-family: var(--font-instrument), Georgia, serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   line-height: 1.5;
@@ -184,7 +184,7 @@
 }
 
 .degrees {
-  border-top: 1px dotted rgba(154, 142, 122, 0.4);
+  border-top: 1px solid var(--border-dim);
 }
 
 .degree {
@@ -193,7 +193,7 @@
   align-items: baseline;
   gap: 1.5rem;
   padding: 1.25rem 0;
-  border-bottom: 1px dotted rgba(154, 142, 122, 0.4);
+  border-bottom: 1px solid var(--border-dim);
 }
 
 .degree dt {
@@ -217,9 +217,10 @@
   flex-direction: column;
   align-items: flex-end;
   flex-shrink: 0;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
 }
 
 .gpa {
@@ -251,16 +252,17 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.85rem 1rem;
-  background: var(--bg-secondary);
-  border: 1px solid rgba(232, 220, 200, 0.1);
-  border-left: 3px solid var(--accent);
+  padding: 0.9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius);
 }
 
 .issuer {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.62rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-glow);
 }

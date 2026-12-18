@@ -1,7 +1,7 @@
 import { headers, cookies } from "next/headers";
-import { IBM_Plex_Serif, IBM_Plex_Sans, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "../components/Sidebar";
+import Header from "../components/Header";
 import PageTransition from "../components/PageTransition";
 import Footer from "../components/Footer";
 import CommandLine from "../components/CommandLine";
@@ -9,35 +9,31 @@ import AgentChatbot from "../components/AgentChatbot";
 import ErrorBoundary from "../components/ErrorBoundary";
 import { LanguageProvider } from "../context/LanguageContext";
 import { SITE, EXPERIENCE } from "../data/site";
+import { REGION_COOKIE, LANG_COOKIE, normalizeRegion } from "../data/regions";
 
-const plexSerif = IBM_Plex_Serif({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
+// Set the theme before first paint to avoid a light/dark flash.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("jk-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 const DESCRIPTION =
   "Portfolio of Jeeva Krishnasamy: AI Engineer specializing in computer vision (YOLOv8 satellite detection, real-time edge tracking) and production LLM/RAG systems. Based in France (Talent Passport), open to work.";
@@ -52,8 +48,8 @@ export const metadata = {
   alternates: {
     canonical: "/",
     languages: {
-      "en-US": "/?lang=en",
-      "fr-FR": "/?lang=fr",
+      "en-US": "/?region=us",
+      "fr-FR": "/?region=fr",
       "x-default": "/",
     },
   },
@@ -109,8 +105,11 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#1a1814",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1020" },
+  ],
+  colorScheme: "light dark",
 };
 
 const current = EXPERIENCE.find((e) => !e.end);
@@ -182,34 +181,46 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   let serverLocale = "en";
+  let serverRegion = "us";
   try {
     const cookieStore = cookies();
     const headerList = headers();
-    serverLocale =
-      cookieStore.get("jk_lang")?.value ||
-      headerList.get("x-user-locale") ||
-      "en";
+    serverLocale = headerList.get("x-user-locale") || cookieStore.get(LANG_COOKIE)?.value || "en";
+    serverRegion =
+      normalizeRegion(headerList.get("x-user-region")) ||
+      normalizeRegion(cookieStore.get(REGION_COOKIE)?.value) ||
+      "us";
   } catch {}
+  if (serverLocale !== "fr") serverLocale = "en";
 
   return (
     <html
       lang={serverLocale}
-      className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable} ${instrument.variable}`}
+      data-region={serverRegion}
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
-        <LanguageProvider initialLang={serverLocale}>
-          <a href="#content" className="skip-link">Skip to content</a>
+        <LanguageProvider initialLang={serverLocale} initialRegion={serverRegion}>
+          <a href="#content" className="skip-link">
+            {serverLocale === "fr" ? "Aller au contenu" : "Skip to content"}
+          </a>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
-          <Sidebar />
-          <ErrorBoundary fallback="Command palette failed to load.">
-            <CommandLine />
-          </ErrorBoundary>
-          <ErrorBoundary fallback="AI Agent failed to load. Please refresh.">
-            <AgentChatbot />
-          </ErrorBoundary>
+          <Header />
+          <div className="no-print">
+            <ErrorBoundary fallback="Command palette failed to load.">
+              <CommandLine />
+            </ErrorBoundary>
+            <ErrorBoundary fallback="AI assistant failed to load. Please refresh.">
+              <AgentChatbot />
+            </ErrorBoundary>
+          </div>
           <main id="content">
             <PageTransition>{children}</PageTransition>
           </main>

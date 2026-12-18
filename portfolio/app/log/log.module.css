@@ -1,5 +1,6 @@
 .page {
-  padding: 6rem clamp(1.5rem, 6vw, 6rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: 5rem;
   max-width: 56rem;
 }
 
@@ -26,7 +27,7 @@
     "idx note";
   column-gap: 1rem;
   padding: 1.25rem 0;
-  border-bottom: 1px dotted rgba(154, 142, 122, 0.4);
+  border-bottom: 1px solid var(--border-dim);
   transition: transform 0.25s var(--ease-out);
 }
 
@@ -36,7 +37,8 @@
 
 .index {
   grid-area: idx;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   color: var(--accent);
 }

@@ -30,15 +30,15 @@
 .loginCard {
   width: 100%;
   max-width: 540px;
-  background: #14120e;
+  background: var(--bg-sunken);
   border: 1px solid var(--accent);
-  box-shadow: 0 0 30px rgba(196, 93, 62, 0.15);
+  box-shadow: 0 0 30px rgb(var(--accent-rgb) / 0.15);
   border-radius: 6px;
   overflow: hidden;
 }
 
 .terminalHeader {
-  background: #1f1b15;
+  background: var(--bg-card);
   border-bottom: 1px solid var(--border-dim);
   padding: 10px 16px;
   display: flex;
@@ -93,7 +93,7 @@
 }
 
 .keyInput {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(var(--shadow-rgb) / calc(0.5 * var(--shadow-k)));
   border: 1px solid var(--border-dim);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -106,15 +106,15 @@
 
 .keyInput:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 10px rgba(196, 93, 62, 0.2);
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.2);
 }
 
 .errorBanner {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #ff6b6b;
-  background: rgba(255, 107, 107, 0.1);
-  border: 1px solid rgba(255, 107, 107, 0.3);
+  color: var(--danger);
+  background: rgb(var(--danger-rgb) / 0.1);
+  border: 1px solid rgb(var(--danger-rgb) / 0.3);
   padding: 8px 12px;
   border-radius: 4px;
 }
@@ -128,7 +128,7 @@
 }
 
 .loginBtn {
-  background: rgba(196, 93, 62, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -167,7 +167,7 @@
 }
 
 .loginNote code {
-  color: var(--signal-green, #7ec885);
+  color: var(--signal-green, var(--success));
 }
 
 /* ─── AUTHENTICATED CONSOLE ─── */
@@ -181,9 +181,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #191612;
+  background: var(--bg-card);
   border: 1px solid var(--border-dim);
-  border-left: 4px solid var(--signal-green, #7ec885);
+  border-left: 4px solid var(--signal-green, var(--success));
   border-radius: 4px;
   padding: 12px 18px;
   margin-bottom: 24px;
@@ -204,9 +204,9 @@
 .statusGlow {
   width: 8px;
   height: 8px;
-  background: var(--signal-green, #7ec885);
+  background: var(--signal-green, var(--success));
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--signal-green, #7ec885);
+  box-shadow: 0 0 10px var(--signal-green, var(--success));
 }
 
 .headerActions {
@@ -217,8 +217,8 @@
 
 .btnLogout {
   background: none;
-  border: 1px solid rgba(255, 107, 107, 0.4);
-  color: #ff8585;
+  border: 1px solid rgb(var(--danger-rgb) / 0.4);
+  color: var(--danger);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 5px 12px;
@@ -228,8 +228,8 @@
 }
 
 .btnLogout:hover {
-  background: rgba(255, 107, 107, 0.15);
-  border-color: #ff6b6b;
+  background: rgb(var(--danger-rgb) / 0.15);
+  border-color: var(--danger);
   color: #fff;
 }
 
@@ -237,9 +237,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(126, 200, 133, 0.1);
-  border: 1px solid var(--signal-green, #7ec885);
-  color: var(--signal-green, #7ec885);
+  background: rgb(var(--ok-rgb) / 0.1);
+  border: 1px solid var(--signal-green, var(--success));
+  color: var(--signal-green, var(--success));
   font-family: var(--font-mono);
   font-size: 0.82rem;
   padding: 10px 16px;
@@ -373,7 +373,7 @@
 }
 
 .postCard:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgb(var(--ink-rgb) / 0.2);
 }
 
 .cardTop {
@@ -386,7 +386,7 @@
 }
 
 .postDate {
-  color: var(--signal-green, #7ec885);
+  color: var(--signal-green, var(--success));
 }
 
 .postSlug {
@@ -426,7 +426,7 @@
 }
 
 .cardEditBtn {
-  background: rgba(196, 93, 62, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -462,7 +462,7 @@
 .cardDeleteBtn {
   background: none;
   border: 1px solid transparent;
-  color: #ff7575;
+  color: var(--danger);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 6px 12px;
@@ -473,8 +473,8 @@
 }
 
 .cardDeleteBtn:hover {
-  background: rgba(255, 107, 107, 0.15);
-  border-color: #ff6b6b;
+  background: rgb(var(--danger-rgb) / 0.15);
+  border-color: var(--danger);
 }
 
 /* ─── EDITOR FORM ─── */
@@ -534,7 +534,7 @@
 }
 
 .textInput, .selectInput, .textArea {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgb(var(--shadow-rgb) / calc(0.4 * var(--shadow-k)));
   border: 1px solid var(--border-dim);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -558,7 +558,7 @@
 .codeArea {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  background: #110f0b;
+  background: var(--bg-sunken);
 }
 
 /* ─── SECTIONS BUILDER ─── */
@@ -577,9 +577,9 @@
 }
 
 .btnAddSection {
-  background: rgba(126, 200, 133, 0.12);
-  border: 1px solid var(--signal-green, #7ec885);
-  color: var(--signal-green, #7ec885);
+  background: rgb(var(--ok-rgb) / 0.12);
+  border: 1px solid var(--signal-green, var(--success));
+  color: var(--signal-green, var(--success));
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 6px 12px;
@@ -589,12 +589,12 @@
 }
 
 .btnAddSection:hover {
-  background: var(--signal-green, #7ec885);
-  color: #14120e;
+  background: var(--signal-green, var(--success));
+  color: var(--bg-sunken);
 }
 
 .sectionCard {
-  background: #191612;
+  background: var(--bg-card);
   border: 1px solid var(--border-dim);
   border-radius: 6px;
   padding: 18px;
@@ -619,7 +619,7 @@
 .btnRemoveSection {
   background: none;
   border: none;
-  color: #ff7575;
+  color: var(--danger);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;
@@ -652,7 +652,7 @@
 
 .btnPublish:hover:not(:disabled) {
   opacity: 0.9;
-  box-shadow: 0 0 15px rgba(196, 93, 62, 0.3);
+  box-shadow: 0 0 15px rgb(var(--accent-rgb) / 0.3);
 }
 
 .btnPublish:disabled {
@@ -701,7 +701,7 @@
 .purgeBtn {
   background: none;
   border: none;
-  color: #ff7575;
+  color: var(--danger);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;

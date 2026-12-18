@@ -19,8 +19,8 @@ export const metadata = {
   alternates: {
     canonical: "/log",
     languages: {
-      "en-US": "/log?lang=en",
-      "fr-FR": "/log?lang=fr",
+      "en-US": "/log?region=us",
+      "fr-FR": "/log?region=fr",
     },
   },
   openGraph: {
@@ -33,14 +33,14 @@ export const metadata = {
 
 export default function LogPage() {
   return (
-    <div className={styles.page}>
+    <div className={`container ${styles.page}`}>
       <Reveal>
-        <span className="label">// LOG</span>
+        <span className="label">Reading</span>
         <h1 className={styles.title}>
           Influences, <em className="accent-italic">annotated</em>.
         </h1>
         <p className={styles.intro}>
-          The books, papers, and architectural principles that shaped how I build production systems. Looking for technical essays and system deep-dives? Explore the new <a href="/blog" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: "3px" }}>Technical Blog →</a>
+          The books, papers, and architectural principles that shaped how I build production systems. Looking for technical essays and system deep-dives? Explore the new <a href="/blog">Technical Blog →</a>
         </p>
       </Reveal>
 

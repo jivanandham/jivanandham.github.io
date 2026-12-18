@@ -32,6 +32,9 @@ function buildCommands(router, notify) {
       hint: "ask questions to portfolio AI agent",
       run: () => window.dispatchEvent(new Event("jk:open-agent-chat")),
     },
+    { name: "resume", hint: "printable résumé / CV", run: go("/resume") },
+    { name: "cv", hint: "printable CV (France) / résumé (US)", run: go("/resume") },
+    { name: "log", hint: "reading & influences", run: go("/log") },
     {
       name: "admin",
       hint: "open secure admin blog publishing console",

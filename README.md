@@ -6,6 +6,8 @@ The site is a **Next.js app** in [`portfolio/`](portfolio/) with:
 - Server-side rendering, dynamic API routes, blog engine
 - Admin portal for publishing posts
 - Multilingual support (EN/FR) via geo-detection
+- **Region editions (France / USA)**: detected server-side from the visitor's country, switchable in the header. The region sets date formats, availability and work-authorization copy, and the printable `/resume` page (French CV on A4, or U.S. résumé on Letter). Edit the wording in [`portfolio/data/regions.js`](portfolio/data/regions.js). Shareable links: `/?region=fr`, `/?region=us`.
+- Light and dark themes (follows the OS setting, with a toggle in the header)
 
 ---
 

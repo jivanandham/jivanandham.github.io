@@ -10,7 +10,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 0.9rem;
   color: var(--terminal-green);
-  text-shadow: 0 0 5px rgba(126, 200, 133, 0.3);
+  text-shadow: 0 0 5px rgb(var(--ok-rgb) / 0.3);
 }
 
 .cursor {

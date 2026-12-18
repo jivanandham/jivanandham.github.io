@@ -2,41 +2,38 @@
   display: grid;
   grid-template-columns: minmax(260px, 1fr) 2fr;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: 6rem clamp(1.5rem, 6vw, 6rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: 5rem;
   align-items: start;
 }
 
 .left {
   position: sticky;
-  top: 6rem;
+  top: calc(var(--header-h) + 2rem);
 }
 
 .portrait {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background:
-    linear-gradient(rgba(196, 93, 62, 0.35), rgba(196, 93, 62, 0.35)),
-    var(--bg-secondary);
-  background-blend-mode: multiply;
-  filter: grayscale(1) contrast(1.2);
-  border: 1px solid rgba(232, 220, 200, 0.1);
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem;
-  /* paper fold */
-  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3), -1px -1px 0 rgba(232, 220, 200, 0.04);
+  aspect-ratio: 1;
+  max-width: 220px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
 }
 
 .portraitMono {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  color: var(--text-secondary);
+  font-family: var(--font-serif), serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #fff;
 }
 
 .dossier {
   margin-top: 2rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
 }
 
@@ -48,8 +45,11 @@
 }
 
 .row dt {
-  color: var(--text-secondary);
-  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
@@ -57,12 +57,10 @@
   content: "";
 }
 
-.row::after {
-  content: "";
-  flex: 1;
-  order: 1;
-  border-bottom: 1px dotted rgba(154, 142, 122, 0.5);
-  transform: translateY(-3px);
+.row {
+  flex-direction: column;
+  gap: 0.1rem;
+  border-bottom: 1px solid var(--border-dim);
 }
 
 .row dd {
@@ -85,9 +83,9 @@
 
 .skill {
   position: relative;
-  border-bottom: 1px solid rgba(196, 93, 62, 0.4);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.4);
   transition: color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-  cursor: var(--cursor-reticle);
+  
 }
 
 .skill:hover,
@@ -102,10 +100,11 @@
   left: 50%;
   transform: translateX(-50%) translateY(4px);
   background: var(--bg-secondary);
-  border: 1px solid rgba(196, 93, 62, 0.5);
-  font-family: var(--font-mono), monospace;
+  border: 1px solid rgb(var(--accent-rgb) / 0.5);
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.65rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   color: var(--accent-glow);
   padding: 0.2rem 0.5rem;
   white-space: nowrap;
@@ -134,8 +133,9 @@
 .element {
   position: relative;
   aspect-ratio: 1;
-  background: var(--bg-secondary);
-  border: 1px solid rgba(232, 220, 200, 0.12);
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -157,9 +157,10 @@
 }
 
 .elName {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.52rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -196,13 +197,14 @@
   grid-template-columns: 7.5rem 1fr;
   gap: 1.25rem;
   padding: 1rem 0;
-  border-top: 1px dotted rgba(154, 142, 122, 0.4);
+  border-top: 1px solid var(--border-dim);
 }
 
 .toolArea {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-glow);
   padding-top: 0.25rem;

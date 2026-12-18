@@ -7,24 +7,23 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--accent);
+  padding: 10px 18px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(196, 93, 62, 0.2);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s;
   user-select: none;
 }
 
 .launcher:hover {
   transform: translateY(-2px);
-  background: #2c271f;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(196, 93, 62, 0.4);
+  background: var(--bg-card);
+  border-color: var(--accent);
 }
 
 .statusDot {
@@ -75,9 +74,11 @@
   z-index: 100;
   display: flex;
   flex-direction: column;
-  background: var(--bg-secondary);
-  border: 1px solid rgba(196, 93, 62, 0.4);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(196, 93, 62, 0.15);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
   border-radius: 6px;
   overflow: hidden;
   animation: slideUp 0.25s var(--ease-out);
@@ -100,8 +101,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #171511;
-  border-bottom: 1px solid rgba(196, 93, 62, 0.3);
+  background: var(--bg-sunken);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.3);
   user-select: none;
 }
 
@@ -139,8 +140,8 @@
 
 .btnControl {
   padding: 3px 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgb(var(--ink-rgb) / 0.04);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   color: var(--text-secondary);
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
@@ -149,7 +150,7 @@
 }
 
 .btnControl:hover {
-  background: rgba(196, 93, 62, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
   border-color: var(--accent);
   color: var(--text-primary);
 }
@@ -167,8 +168,8 @@
 /* Notice Banner */
 .banner {
   padding: 6px 14px;
-  background: rgba(196, 93, 62, 0.08);
-  border-bottom: 1px dashed rgba(196, 93, 62, 0.25);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border-bottom: 1px dashed rgb(var(--accent-rgb) / 0.25);
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
   color: var(--text-secondary);
@@ -191,7 +192,7 @@
   flex-direction: column;
   gap: 16px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(196, 93, 62, 0.3) transparent;
+  scrollbar-color: rgb(var(--accent-rgb) / 0.3) transparent;
 }
 
 .messageFeed::-webkit-scrollbar {
@@ -199,7 +200,7 @@
 }
 
 .messageFeed::-webkit-scrollbar-thumb {
-  background: rgba(196, 93, 62, 0.3);
+  background: rgb(var(--accent-rgb) / 0.3);
   border-radius: 3px;
 }
 
@@ -252,8 +253,8 @@
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--text-primary);
-  background: rgba(15, 13, 10, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgb(var(--backdrop-rgb) / 0.5);
+  border: 1px solid rgb(var(--ink-rgb) / 0.05);
   border-radius: 4px;
   padding: 10px 12px;
   white-space: pre-wrap;
@@ -261,8 +262,8 @@
 }
 
 .userMsgBody {
-  background: rgba(196, 93, 62, 0.08);
-  border-color: rgba(196, 93, 62, 0.25);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border-color: rgb(var(--accent-rgb) / 0.25);
   color: var(--text-primary);
 }
 
@@ -276,13 +277,13 @@
 }
 
 .codeBlock {
-  background: #110f0c;
+  background: var(--bg-sunken);
   border-left: 2px solid var(--accent);
   padding: 8px 10px;
   margin: 8px 0;
   font-family: var(--font-mono), monospace;
   font-size: 0.74rem;
-  color: #d1b89d;
+  color: var(--text-primary);
   overflow-x: auto;
   border-radius: 0 3px 3px 0;
 }
@@ -311,8 +312,8 @@
   align-items: center;
   gap: 4px;
   padding: 4px 9px;
-  background: rgba(196, 93, 62, 0.12);
-  border: 1px solid rgba(196, 93, 62, 0.35);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
   color: var(--text-primary);
   font-family: var(--font-mono), monospace;
   font-size: 0.7rem;
@@ -351,8 +352,8 @@
 
 .chip {
   padding: 3px 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgb(var(--ink-rgb) / 0.04);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
   color: var(--text-secondary);
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
@@ -364,14 +365,14 @@
 .chip:hover {
   border-color: var(--terminal-green);
   color: var(--terminal-green);
-  background: rgba(126, 200, 133, 0.08);
+  background: rgb(var(--ok-rgb) / 0.08);
 }
 
 /* Quick Starter Carousel */
 .starterBar {
   padding: 8px 12px;
-  background: #171511;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-sunken);
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.06);
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -385,8 +386,8 @@
 .starterPill {
   white-space: nowrap;
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(196, 93, 62, 0.3);
+  background: rgb(var(--ink-rgb) / 0.03);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
   color: var(--text-secondary);
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
@@ -396,7 +397,7 @@
 }
 
 .starterPill:hover {
-  background: rgba(196, 93, 62, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   color: var(--text-primary);
   border-color: var(--accent);
 }
@@ -406,8 +407,8 @@
   display: flex;
   align-items: center;
   padding: 10px 12px;
-  background: #14120e;
-  border-top: 1px solid rgba(196, 93, 62, 0.3);
+  background: var(--bg-sunken);
+  border-top: 1px solid rgb(var(--accent-rgb) / 0.3);
   gap: 8px;
 }
 
@@ -429,7 +430,7 @@
 }
 
 .inputField::placeholder {
-  color: rgba(154, 142, 122, 0.6);
+  color: rgb(var(--muted-rgb) / 0.6);
   font-size: 0.75rem;
 }
 
@@ -448,7 +449,7 @@
 
 .sendBtn:hover:not(:disabled) {
   background: var(--accent-glow);
-  box-shadow: 0 0 10px rgba(224, 122, 85, 0.4);
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.4);
 }
 
 .sendBtn:disabled {
@@ -461,14 +462,14 @@
 /* Mobile Responsiveness */
 @media (max-width: 640px) {
   .launcher {
-    bottom: 74px; /* Above mobile tabbar */
+    bottom: 16px;
     right: 16px;
     padding: 8px 12px;
     font-size: 0.72rem;
   }
 
   .chatWindow {
-    bottom: 64px; /* Above mobile tabbar */
+    bottom: 12px;
     right: 12px;
     left: 12px;
     width: auto;

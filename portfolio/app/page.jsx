@@ -5,8 +5,8 @@ export const metadata = {
   alternates: {
     canonical: "/",
     languages: {
-      "en-US": "/?lang=en",
-      "fr-FR": "/?lang=fr",
+      "en-US": "/?region=us",
+      "fr-FR": "/?region=fr",
     },
   },
 };

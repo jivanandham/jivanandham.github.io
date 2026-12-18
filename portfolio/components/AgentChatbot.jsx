@@ -289,7 +289,7 @@ export default function AgentChatbot() {
         >
           <span className={styles.statusDot} aria-hidden="true" />
           <span className={styles.launcherText}>
-            &gt;_ {lang === "fr" ? "AGENT IA" : "ASK AGENT"}
+            {lang === "fr" ? "Poser une question" : "Ask my AI assistant"}
             {hasUnread && <span className={styles.badge}>{lang === "fr" ? "NOUVEAU" : "NEW"}</span>}
           </span>
         </button>

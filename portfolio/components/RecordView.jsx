@@ -6,33 +6,20 @@ import {
   CERTIFICATIONS,
   RECOMMENDATIONS,
   VOLUNTEERING,
-  formatMonth,
   yearsOfExperience,
   numberWord,
 } from "../data/site";
 import styles from "../app/record/record.module.css";
 
-function duration(start, end, lang) {
-  const [sy, sm] = start.split("-").map(Number);
-  const now = new Date();
-  const [ey, em] = end ? end.split("-").map(Number) : [now.getFullYear(), now.getMonth() + 1];
-  const months = Math.max(1, (ey - sy) * 12 + (em - sm));
-  const y = Math.floor(months / 12);
-  const m = months % 12;
-  if (lang === "fr") {
-    return [y && `${y} AN${y > 1 ? "S" : ""}`, m && `${m} MOIS`].filter(Boolean).join(" ");
-  }
-  return [y && `${y} YR`, m && `${m} MO`].filter(Boolean).join(" ");
-}
 
 export default function RecordView() {
-  const { t, lang } = useLanguage();
+  const { t, lang, fmtMonth, fmtDuration, region } = useLanguage();
   const years = yearsOfExperience();
 
   return (
-    <div className={styles.page}>
+    <div className={`container ${styles.page}`}>
       <Reveal>
-        <span className="label">// {lang === "fr" ? "PARCOURS" : "RECORD"}</span>
+        <span className="label">{lang === "fr" ? "Parcours" : "Experience"}</span>
         <h1 className={styles.title}>
           {lang === "fr" ? (
             <>
@@ -63,9 +50,9 @@ export default function RecordView() {
           >
             <div className={styles.when}>
               <span className={styles.dates}>
-                {formatMonth(job.start)} — {formatMonth(job.end)}
+                {fmtMonth(job.start)} – {fmtMonth(job.end)}
               </span>
-              <span className={styles.duration}>{duration(job.start, job.end, lang)}</span>
+              <span className={styles.duration}>{fmtDuration(job.start, job.end)}</span>
             </div>
             <span className={styles.node} aria-hidden="true" />
             <div className={styles.what}>
@@ -141,7 +128,7 @@ export default function RecordView() {
               </dt>
               <dd>
                 <span className={styles.years}>{ed.years}</span>
-                <span className={styles.gpa}>GPA {ed.gpa}</span>
+                {region === "us" && <span className={styles.gpa}>GPA {ed.gpa}</span>}
                 {ed.note && <span className={styles.honor}>{ed.note}</span>}
               </dd>
             </Reveal>

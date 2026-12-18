@@ -52,7 +52,7 @@
 .authorInput {
   width: 100%;
   max-width: 380px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(var(--shadow-rgb) / calc(0.3 * var(--shadow-k)));
   border: 1px solid var(--border-dim);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -69,7 +69,7 @@
 
 .textarea {
   width: 100%;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(var(--shadow-rgb) / calc(0.3 * var(--shadow-k)));
   border: 1px solid var(--border-dim);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -95,7 +95,7 @@
 }
 
 .submitBtn {
-  background: rgba(196, 93, 62, 0.12);
+  background: rgb(var(--accent-rgb) / 0.12);
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -120,7 +120,7 @@
 .statusMsg {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--signal-green, #7ec885);
+  color: var(--signal-green, var(--success));
 }
 
 .list {
@@ -148,7 +148,7 @@
 }
 
 .commentCard:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgb(var(--ink-rgb) / 0.15);
 }
 
 .cardHeader {
@@ -196,7 +196,7 @@
 }
 
 .deleteBtn:hover {
-  background: rgba(196, 93, 62, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
 }
 
 .commentBody {

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useMemo } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   FR_SITE,
   FR_BOOT_LINES,
@@ -27,35 +27,42 @@ import {
   INFLUENCES,
 } from "../data/site";
 import { POSTS as EN_POSTS } from "../data/posts";
+import {
+  REGIONS,
+  REGION_COOKIE,
+  LANG_COOKIE,
+  normalizeRegion,
+  regionFromCountry,
+  formatMonthLocale,
+  formatDayLocale,
+  formatDuration,
+} from "../data/regions";
 
-
-const LanguageContext = createContext({
-  lang: "en",
-  setLang: () => {},
-  toggleLang: () => {},
-  isFrance: false,
-  detectedCountry: "US",
-  t: {
-    site: EN_SITE,
-    bootLines: EN_BOOT_LINES,
-    domains: EN_DOMAINS,
-    projects: EN_PROJECTS,
-    posts: EN_POSTS,
-    experience: EN_EXPERIENCE,
-    education: EN_EDUCATION,
+function buildT(lang) {
+  const isFr = lang === "fr";
+  return {
+    site: isFr ? FR_SITE : EN_SITE,
+    bootLines: isFr ? FR_BOOT_LINES : EN_BOOT_LINES,
+    domains: isFr ? FR_DOMAINS : EN_DOMAINS,
+    projects: isFr ? FR_PROJECTS : EN_PROJECTS,
+    posts: isFr ? FR_POSTS : EN_POSTS,
+    experience: isFr ? FR_EXPERIENCE : EN_EXPERIENCE,
+    education: isFr ? FR_EDUCATION : EN_EDUCATION,
     certifications: CERTIFICATIONS,
     stack: STACK,
     tools: TOOLS,
     influences: INFLUENCES,
-    nav: EN_NAV,
-    ui: EN_UI,
-  },
-});
+    nav: isFr ? FR_NAV : EN_NAV,
+    ui: isFr ? FR_UI : EN_UI,
+  };
+}
+
+const LanguageContext = createContext(null);
 
 function getCookie(name) {
   if (typeof document === "undefined") return null;
   const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
-  return match ? match[2] : null;
+  return match ? decodeURIComponent(match[2]) : null;
 }
 
 function setCookie(name, value, days = 365) {
@@ -64,94 +71,94 @@ function setCookie(name, value, days = 365) {
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
 }
 
-export function LanguageProvider({ children, initialLang = "en" }) {
-  const [lang, setLangState] = useState(initialLang);
-  const [isFrance, setIsFrance] = useState(initialLang === "fr");
-  const [detectedCountry, setDetectedCountry] = useState(initialLang === "fr" ? "FR" : "US");
+export function LanguageProvider({ children, initialLang = "en", initialRegion = "us" }) {
+  const [lang, setLangState] = useState(initialLang === "fr" ? "fr" : "en");
+  const [region, setRegionState] = useState(normalizeRegion(initialRegion) || "us");
 
-  const setLang = (newLang, isManual = true) => {
-    const l = newLang === "fr" ? "fr" : "en";
+  const setLang = useCallback((next) => {
+    const l = next === "fr" ? "fr" : "en";
     setLangState(l);
-    setCookie("jk_lang", l);
-    if (isManual) {
-      setCookie("jk_lang_manual", "true");
-    }
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = l;
-    }
-  };
-
-  const toggleLang = () => {
-    setLang(lang === "fr" ? "en" : "fr", true);
-  };
-
-  // Client-side verification with backend geolocation API
-  useEffect(() => {
-    // 1. Check if user manually made an explicit choice
-    const isManual = getCookie("jk_lang_manual") === "true";
-    const savedCookie = getCookie("jk_lang");
-
-    if (isManual && (savedCookie === "fr" || savedCookie === "en")) {
-      setLangState(savedCookie);
-      document.documentElement.lang = savedCookie;
-      return;
-    }
-
-    // 2. Query backend server /api/geo to check real visitor IP location
-    fetch("/api/geo")
-      .then((res) => res.json())
-      .then((data) => {
-        setDetectedCountry(data.country || "OTHER");
-        setIsFrance(Boolean(data.isFrance));
-
-        // If visitor is from France, automatically display everything in French!
-        if (data.isFrance || data.locale === "fr") {
-          setLang("fr", false);
-        } else if (!savedCookie) {
-          setLang("en", false);
-        }
-      })
-      .catch((err) => {
-        console.warn("Geolocation lookup fallback:", err);
-      });
+    setCookie(LANG_COOKIE, l);
+    document.documentElement.lang = l;
   }, []);
 
+  const toggleLang = useCallback(() => setLang(lang === "fr" ? "en" : "fr"), [lang, setLang]);
 
-  const t = useMemo(() => {
-    const isFr = lang === "fr";
-    return {
-      site: isFr ? FR_SITE : EN_SITE,
-      bootLines: isFr ? FR_BOOT_LINES : EN_BOOT_LINES,
-      domains: isFr ? FR_DOMAINS : EN_DOMAINS,
-      projects: isFr ? FR_PROJECTS : EN_PROJECTS,
-      posts: isFr ? FR_POSTS : EN_POSTS,
-      experience: isFr ? FR_EXPERIENCE : EN_EXPERIENCE,
-      education: isFr ? FR_EDUCATION : EN_EDUCATION,
-      certifications: CERTIFICATIONS,
-      stack: STACK,
-      tools: TOOLS,
-      influences: INFLUENCES,
-      nav: isFr ? FR_NAV : EN_NAV,
-      ui: isFr ? FR_UI : EN_UI,
-    };
-  }, [lang]);
-
-  return (
-    <LanguageContext.Provider
-      value={{
-        lang,
-        setLang,
-        toggleLang,
-        isFrance,
-        detectedCountry,
-        t,
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
+  /** Switching market also switches to that market's language by default. */
+  const setRegion = useCallback(
+    (next, { keepLang = false } = {}) => {
+      const r = normalizeRegion(next) || "us";
+      setRegionState(r);
+      setCookie(REGION_COOKIE, r);
+      document.documentElement.dataset.region = r;
+      if (!keepLang) setLang(REGIONS[r].defaultLang);
+    },
+    [setLang]
   );
+
+  // Fallback for hosts without the middleware (e.g. a static preview):
+  // if no region was ever stored, ask the geo endpoint once.
+  useEffect(() => {
+    document.documentElement.dataset.region = region;
+    if (getCookie(REGION_COOKIE)) return;
+    let cancelled = false;
+    fetch("/api/geo")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        setRegion(regionFromCountry(data.country, navigator.language || ""));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+    // Run once on mount only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const value = useMemo(() => {
+    const r = REGIONS[region];
+    const locale = r.locale[lang];
+    const present = lang === "fr" ? "Aujourd'hui" : "Present";
+    return {
+      lang,
+      setLang,
+      toggleLang,
+      region,
+      setRegion,
+      regionInfo: r,
+      locale,
+      isFrance: region === "fr",
+      detectedCountry: r.country,
+      /** Pick the current-language string from a { en, fr } object. */
+      pick: (obj) => (obj && typeof obj === "object" ? obj[lang] ?? obj.en : obj),
+      fmtMonth: (ym) => formatMonthLocale(ym, locale, present),
+      fmtDay: (dotted) => formatDayLocale(dotted, locale),
+      fmtDuration: (start, end) => formatDuration(start, end, lang),
+      t: buildT(lang),
+    };
+  }, [lang, region, setLang, toggleLang, setRegion]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
+const FALLBACK = {
+  lang: "en",
+  setLang: () => {},
+  toggleLang: () => {},
+  region: "us",
+  setRegion: () => {},
+  regionInfo: REGIONS.us,
+  locale: "en-US",
+  isFrance: false,
+  detectedCountry: "US",
+  pick: (o) => (o && typeof o === "object" ? o.en : o),
+  fmtMonth: (ym) => formatMonthLocale(ym, "en-US", "Present"),
+  fmtDay: (d) => formatDayLocale(d, "en-US"),
+  fmtDuration: (s, e) => formatDuration(s, e, "en"),
+  t: buildT("en"),
+};
+
 export function useLanguage() {
-  return useContext(LanguageContext);
+  return useContext(LanguageContext) ?? FALLBACK;
 }

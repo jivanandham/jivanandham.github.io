@@ -19,8 +19,8 @@ export const metadata = {
   alternates: {
     canonical: "/work",
     languages: {
-      "en-US": "/work?lang=en",
-      "fr-FR": "/work?lang=fr",
+      "en-US": "/work?region=us",
+      "fr-FR": "/work?region=fr",
     },
   },
   openGraph: {

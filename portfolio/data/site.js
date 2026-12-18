@@ -2,7 +2,7 @@
 // All site content lives here. Edit this file to update the site.
 // ─────────────────────────────────────────────────────────────
 
-export const VERSION = "3.4.0";
+export const VERSION = "4.0.0";
 
 export const SITE = {
   name: "Jeeva Krishnasamy",
@@ -390,13 +390,12 @@ export const INFLUENCES = [
 
 // Navigation — shared by the sidebar, mobile tab bar, and command line.
 export const NAV = [
-  { label: "INDEX", href: "/", glyph: "▣" },
-  { label: "WORK", href: "/work", glyph: "⌬" },
-  { label: "BLOG", href: "/blog", glyph: "▤" },
-  { label: "RECORD", href: "/record", glyph: "☰" },
-  { label: "INFO", href: "/info", glyph: "◉" },
-  { label: "LOG", href: "/log", glyph: "≣" },
-  { label: "SIGNAL", href: "/signal", glyph: "⌁" },
+  { label: "Home", href: "/", glyph: "⌂" },
+  { label: "Projects", href: "/work", glyph: "◧" },
+  { label: "Experience", href: "/record", glyph: "☰" },
+  { label: "About", href: "/info", glyph: "◉" },
+  { label: "Blog", href: "/blog", glyph: "▤" },
+  { label: "Contact", href: "/signal", glyph: "✉" },
 ];
 
 

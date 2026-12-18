@@ -16,42 +16,42 @@ function Skill({ children, years }) {
 }
 
 export default function Info() {
-  const { t, lang } = useLanguage();
+  const { t, lang, regionInfo, pick } = useLanguage();
   const years = yearsOfExperience();
 
   return (
-    <div className={styles.page}>
+    <div className={`container ${styles.page}`}>
       <aside className={styles.left}>
-        <div className={styles.portrait} aria-label="Portrait placeholder">
-          <span className={styles.portraitMono}>JK / DOSSIER</span>
+        <div className={styles.portrait} aria-hidden="true">
+          <span className={styles.portraitMono}>JK</span>
         </div>
         <dl className={styles.dossier}>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "LOCALISATION" : "LOCATION"}</dt>
-            <dd>{t.site.location}</dd>
+            <dt>{lang === "fr" ? "Localisation" : "Location"}</dt>
+            <dd>{pick(regionInfo.base)}</dd>
           </div>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "SPÉCIALITÉ" : "FOCUS"}</dt>
+            <dt>{lang === "fr" ? "Spécialité" : "Focus"}</dt>
             <dd>{t.site.focus}</dd>
           </div>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "EXPÉRIENCE" : "EXPERIENCE"}</dt>
+            <dt>{lang === "fr" ? "Expérience" : "Experience"}</dt>
             <dd>{years}+ {lang === "fr" ? "ans" : "years"}</dd>
           </div>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "CERTIFIÉ" : "CERTIFIED"}</dt>
+            <dt>{lang === "fr" ? "Certifié" : "Certified"}</dt>
             <dd>AWS Solutions Architect</dd>
           </div>
           <div className={styles.row}>
-            <dt>VISA</dt>
-            <dd>{t.site.visa}</dd>
+            <dt>{lang === "fr" ? "Autorisation" : "Work status"}</dt>
+            <dd>{pick(regionInfo.workAuthShort)}</dd>
           </div>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "LANGUES" : "LANGUAGES"}</dt>
+            <dt>{lang === "fr" ? "Langues" : "Languages"}</dt>
             <dd>{t.site.languages}</dd>
           </div>
           <div className={styles.row}>
-            <dt>{lang === "fr" ? "STATUT" : "STATUS"}</dt>
+            <dt>{lang === "fr" ? "Statut" : "Status"}</dt>
             <dd>{t.site.status}</dd>
           </div>
         </dl>
@@ -59,7 +59,7 @@ export default function Info() {
 
       <div className={styles.right}>
         <Reveal>
-          <span className="label">// {lang === "fr" ? "BIO" : "INFO"}</span>
+          <span className="label">{lang === "fr" ? "À propos" : "About"}</span>
           <h1 className={styles.title}>
             {lang === "fr" ? (
               <>
@@ -154,7 +154,7 @@ export default function Info() {
         <Reveal delay={0.2}>
           <section className={styles.stackSection}>
             <span className="label">
-              {lang === "fr" ? "STACK TECHNIQUE" : "CURRENT STACK"}
+              {lang === "fr" ? "Stack technique" : "Core stack"}
             </span>
             <div className={styles.periodic}>
               {STACK.map((s) => (
@@ -174,7 +174,15 @@ export default function Info() {
         <section className={styles.tools} aria-labelledby="tools-title">
           <Reveal>
             <h2 id="tools-title" className={styles.toolsTitle}>
-              What I <em className="accent-italic">reach</em> for.
+              {lang === "fr" ? (
+                <>
+                  Mes outils de <em className="accent-italic">prédilection</em>.
+                </>
+              ) : (
+                <>
+                  What I <em className="accent-italic">reach</em> for.
+                </>
+              )}
             </h2>
           </Reveal>
           <dl>

@@ -30,13 +30,12 @@ export const FR_DOMAINS = [
 ];
 
 export const FR_NAV = [
-  { label: "INDEX", href: "/", glyph: "▣" },
-  { label: "PROJETS", href: "/work", glyph: "⌬" },
-  { label: "BLOG", href: "/blog", glyph: "▤" },
-  { label: "PARCOURS", href: "/record", glyph: "☰" },
-  { label: "BIO", href: "/info", glyph: "◉" },
-  { label: "LOG", href: "/log", glyph: "≣" },
-  { label: "CONTACT", href: "/signal", glyph: "⌁" },
+  { label: "Accueil", href: "/", glyph: "⌂" },
+  { label: "Projets", href: "/work", glyph: "◧" },
+  { label: "Parcours", href: "/record", glyph: "☰" },
+  { label: "À propos", href: "/info", glyph: "◉" },
+  { label: "Blog", href: "/blog", glyph: "▤" },
+  { label: "Contact", href: "/signal", glyph: "✉" },
 ];
 
 export const FR_PROJECTS = [
@@ -345,7 +344,7 @@ export const FR_UI = {
   openBtn: "[OUVRIR]",
   signalNote: "Délai de réponse habituel : < 24h. Canal privilégié : email. Langues parlées : Anglais, Français, Tamoul.",
   // Chatbot
-  botTitle: "JEEVA.AI // AGENT IA",
+  botTitle: "Assistant du portfolio",
   botStatusLocal: "[RAG LOCAL // v1.0]",
   botWelcome: "Bienvenue sur jivanandham.com. Je suis l'agent IA interactif de Jeeva Krishnasamy.\n\nJe réponds à toutes vos questions concernant ses projets en **Vision par Ordinateur**, ses **systèmes RAG & LLM**, ses 9+ ans d'expérience en ingénierie ou sa **disponibilité immédiate en France et à l'international**.\n\nQue souhaitez-vous explorer ?",
   botStarterQuestions: [
@@ -413,7 +412,7 @@ export const EN_UI = {
   openBtn: "[OPEN]",
   signalNote: "Response time: usually < 24h. Preferred channel: email. Languages: English, Français, தமிழ்.",
   // Chatbot
-  botTitle: "JEEVA.AI // AGENT TERMINAL",
+  botTitle: "Portfolio assistant",
   botStatusLocal: "[LOCAL RAG // v1.0]",
   botWelcome: "Welcome to jivanandham.com. I am Jeeva's interactive **AI Portfolio Agent**.\n\nI can answer questions regarding his **Computer Vision & LLM systems**, technical case studies, 9+ years of engineering experience, or immediate work availability in France/EU and the US.\n\nWhat would you like to explore?",
   botStarterQuestions: [

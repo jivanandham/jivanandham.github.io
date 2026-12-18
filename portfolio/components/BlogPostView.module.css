@@ -63,7 +63,7 @@
 .adminEditBadge {
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
-  background: rgba(196, 93, 62, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
   border: 1px solid var(--accent);
   color: var(--accent);
   padding: 3px 8px;
@@ -97,9 +97,9 @@
 .tag {
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
-  background: #14120e;
-  border: 1px solid #383126;
-  color: #a89b85;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   padding: 0.2rem 0.5rem;
   border-radius: 2px;
 }
@@ -109,7 +109,7 @@
   font-size: 1.15rem;
   line-height: 1.6;
   color: var(--text-primary);
-  background: #1f1b15;
+  background: var(--bg-card);
   border-left: 3px solid var(--accent);
   padding: 1.25rem 1.5rem;
   border-radius: 0 4px 4px 0;
@@ -118,8 +118,8 @@
 
 /* Table of Contents */
 .toc {
-  background: #191612;
-  border: 1px solid #332d23;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   padding: 1.25rem 1.5rem;
   border-radius: 4px;
   margin: 2rem 0 3rem;
@@ -194,15 +194,15 @@
 }
 
 .codeBlock {
-  background: #14120e;
-  border: 1px solid #383126;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
   border-radius: 4px;
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
   font-family: var(--font-mono), monospace;
   font-size: 0.85rem;
   line-height: 1.55;
-  color: #e8dcc8;
+  color: var(--text-primary);
   margin: 1.5rem 0 2rem;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .btnAgent {
-  background: #231f18;
+  background: var(--bg-secondary);
   border: 1px solid var(--terminal-green);
   color: var(--terminal-green);
   font-family: var(--font-mono), monospace;
@@ -266,8 +266,8 @@
 }
 
 .pagCard {
-  background: #191612;
-  border: 1px solid #332d23;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   padding: 1.25rem;
   border-radius: 4px;
   text-decoration: none;

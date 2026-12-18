@@ -28,8 +28,8 @@ export function generateMetadata({ params }) {
     alternates: {
       canonical: `/blog/${post.slug}`,
       languages: {
-        "en-US": `/blog/${post.slug}?lang=en`,
-        "fr-FR": `/blog/${post.slug}?lang=fr`,
+        "en-US": `/blog/${post.slug}?region=us`,
+        "fr-FR": `/blog/${post.slug}?region=fr`,
       },
     },
     openGraph: {

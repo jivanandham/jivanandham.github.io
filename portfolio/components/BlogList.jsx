@@ -50,7 +50,7 @@ export default function BlogList() {
     <div className={styles.page}>
       <header className={styles.head}>
         <Reveal>
-          <span className="label">// {lang === "fr" ? "PUBLICATIONS" : "DISPATCHES"}</span>
+          <span className="label">{lang === "fr" ? "Publications" : "Writing"}</span>
           <h1 className={styles.title}>{t.ui.blogTitle}</h1>
           <p className={styles.subtitle}>{t.ui.blogSubtitle}</p>
         </Reveal>

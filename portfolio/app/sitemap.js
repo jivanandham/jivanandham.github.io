@@ -18,8 +18,8 @@ export default function sitemap() {
       priority: n.href === "/" ? 1.0 : n.href === "/work" ? 0.9 : n.href === "/blog" ? 0.85 : 0.8,
       alternates: {
         languages: {
-          en: `${base}${path ? "?lang=en" : "/?lang=en"}`,
-          fr: `${base}${path ? "?lang=fr" : "/?lang=fr"}`,
+          en: `${base}${path ? "?region=us" : "/?region=us"}`,
+          fr: `${base}${path ? "?region=fr" : "/?region=fr"}`,
         },
       },
     };
@@ -36,8 +36,8 @@ export default function sitemap() {
       priority: 0.75,
       alternates: {
         languages: {
-          en: `${postUrl}?lang=en`,
-          fr: `${postUrl}?lang=fr`,
+          en: `${postUrl}?region=us`,
+          fr: `${postUrl}?region=fr`,
         },
       },
     };

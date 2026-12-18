@@ -18,8 +18,8 @@ export const metadata = {
   alternates: {
     canonical: "/blog",
     languages: {
-      "en-US": "/blog?lang=en",
-      "fr-FR": "/blog?lang=fr",
+      "en-US": "/blog?region=us",
+      "fr-FR": "/blog?region=fr",
     },
   },
   openGraph: {

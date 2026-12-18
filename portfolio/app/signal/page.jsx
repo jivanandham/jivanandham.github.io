@@ -15,8 +15,8 @@ export const metadata = {
   alternates: {
     canonical: "/signal",
     languages: {
-      "en-US": "/signal?lang=en",
-      "fr-FR": "/signal?lang=fr",
+      "en-US": "/signal?region=us",
+      "fr-FR": "/signal?region=fr",
     },
   },
   openGraph: {
